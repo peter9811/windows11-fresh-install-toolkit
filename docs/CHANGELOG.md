@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 🛡️ **PRIVACY ENHANCEMENT RELEASE**
 
 > [!IMPORTANT]
-> **Major Privacy Feature**: v2.3.0 introduces comprehensive telemetry control with 7 registry modifications to disable Windows data collection and enhance user privacy protection!
+> **Major Privacy Feature**: v3.0.0 introduces comprehensive telemetry control with 7 registry modifications to disable Windows data collection and enhance user privacy protection!
 
 #### 🛡️ Comprehensive Telemetry Control (NEW)
 **New Telemetry Category:**
@@ -662,3 +662,13 @@ This project is licensed under the MIT License - see the [LICENSE](../LICENSE) f
 ---
 
 *Last Updated: August 19, 2025*
+
+## [3.0.0] - 2025-10
+### Added
+- **Interactive Mode**: New `-Interactive` parameter for a menu-driven setup experience.
+- **Unified Profile Support**: All installation profiles (`default`, `minimal`, `developer`) now include the full suite of Windows tweaks and telemetry controls.
+
+### Fixed
+- **Spelling Consistency**: Corrected "Tweeks" to "Tweaks" across all configuration files and documentation.
+- **Code Modernization**: Replaced deprecated `Get-WmiObject` with `Get-CimInstance` for better future compatibility.
+- **Documentation Sync**: Updated Roadmap and README to accurately reflect the current project state.

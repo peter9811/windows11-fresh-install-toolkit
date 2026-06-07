@@ -83,10 +83,10 @@ irm https://raw.githubusercontent.com/Mantej-Singh/windows11-fresh-install-toolk
   - Show seconds in system clock
   - Enable clipboard history (Win+V to access)
 
-## 🚀 What's New in v2.3.0
+## 🚀 What's New in v3.0.0
 
 > [!IMPORTANT]
-> **Privacy Enhancement Release:** v2.3.0 introduces comprehensive telemetry control with 7 registry modifications to disable Windows data collection and enhance your privacy!
+> **Interactive Mode Release:** v3.0.0 introduces **Interactive Mode** and comprehensive telemetry control with 7 registry modifications to disable Windows data collection and enhance your privacy!
 
 ### 🛡️ **Comprehensive Telemetry Control** ⭐ **NEW**
 - **Complete privacy protection** - Disable Windows data collection and telemetry transmission
@@ -358,5 +358,5 @@ MIT License - See [LICENSE](LICENSE) file
 
 ---
 
-**Last Updated:** August 22, 2025  
-**Version:** v2.3.0 - Privacy Enhancement Release
+**Last Updated:** October 2025
+**Version:** v3.0.0 - Interactive Mode Release

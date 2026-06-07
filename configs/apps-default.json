@@ -154,7 +154,7 @@
         "category": "Development",
         "description": "Android debugging tools",
         "downloadUrl": "https://dl.google.com/android/repository/platform-tools-latest-windows.zip",
-        "installPath": "C:\\Tweeks\\Android\\platform-tools",
+        "installPath": "C:\\Tweaks\\Android\\platform-tools",
         "addToPath": true,
         "type": "zip"
       },
@@ -167,7 +167,7 @@
         "type": "screensaver",
         "configTool": {
           "url": "https://raw.githubusercontent.com/Mantej-Singh/windows11-fresh-install-toolkit/main/assets/FlipIt-1.3.7z",
-          "extractPath": "C:\\Tweeks\\FlipIt screensaver"
+          "extractPath": "C:\\Tweaks\\FlipIt screensaver"
         }
       }
     ]
