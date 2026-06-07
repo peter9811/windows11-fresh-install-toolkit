@@ -1,7 +1,7 @@
 # 🛡️ Telemetry and Data Collection Control
 
 > [!IMPORTANT]
-> **Privacy Enhancement Feature:** This guide covers the comprehensive telemetry disabling functionality introduced in v2.3.0. All registry modifications create automatic restore points and include rollback procedures for safety.
+> **Privacy Enhancement Feature:** This guide covers the comprehensive telemetry disabling functionality introduced in v3.0.0. All registry modifications create automatic restore points and include rollback procedures for safety.
 
 This document provides detailed information about Windows 11 telemetry and data collection systems, along with the registry modifications applied by this toolkit to enhance your privacy.
 
@@ -289,7 +289,7 @@ For issues related to telemetry configuration:
 ---
 
 **Last Updated:** August 22, 2025  
-**Version:** v2.3.0 - Privacy Enhancement Release  
+**Version:** v3.0.0 - Interactive Mode Release
 **Part of:** Windows 11 Fresh Install Toolkit
 
 > [!IMPORTANT]

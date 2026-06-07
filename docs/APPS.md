@@ -109,7 +109,7 @@ Tools and utilities for software development (coming soon).
 ### ADB Platform Tools
 - **Source**: Google Official
 - **URL**: https://dl.google.com/android/repository/platform-tools-latest-windows.zip
-- **Installation Path**: `C:\Tweeks\Android\platform-tools`
+- **Installation Path**: `C:\Tweaks\Android\platform-tools`
 - **Configuration**: Automatically added to System PATH
 - **Purpose**: Android debugging, fastboot, device management
 
@@ -125,7 +125,7 @@ Tools and utilities for software development (coming soon).
 - **Source**: [phaselden/FlipIt](https://github.com/phaselden/FlipIt)
 - **License**: CC0-1.0 (Public Domain)
 - **Installation Path**: `C:\Windows\SysWOW64\FlipIt.scr`
-- **Configuration Tool**: `C:\Tweeks\FlipIt screensaver\`
+- **Configuration Tool**: `C:\Tweaks\FlipIt screensaver\`
 - **Features**:
   - Flip clock display
   - Multi-monitor support

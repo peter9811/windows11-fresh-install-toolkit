@@ -1,18 +1,18 @@
 #Requires -RunAsAdministrator
 # ====================================================
 # Windows 11 Fresh Install Toolkit
-# Version: 2.3.0 - Privacy Enhancement Release
-# Build Date: August 22, 2025
+# Version: 3.0.0 - Interactive Mode Release
+# Build Date: October 2025
 # Author: Mantej Singh Dhanjal
 # GitHub: https://github.com/Mantej-Singh/windows11-fresh-install-toolkit
 # ====================================================
-# New in v2.3.0:
+# New in v3.0.0:
 # • 🛡️ Comprehensive Telemetry Control - Disable Windows data collection and telemetry
 # • 📊 7 Registry Modifications - Core telemetry, diagnostics, CEIP, error reporting, app telemetry, advertising ID, feedback
 # • 🎯 Granular Control - New -SkipTelemetry parameter and "Telemetry" category support
 # • 📚 Dedicated TELEMETRY.md Documentation - Complete guide with registry details and revert procedures
 # ====================================================
-# Previous in v2.2.0:
+# Previous in v3.0.0:
 # • 🎬 Added Plex Media Server to default profile (20+ apps total)
 # • 📋 Enable Clipboard History feature (Win+V access to multiple clipboard items)
 # • 📚 Enhanced documentation with comprehensive usage instructions
@@ -54,6 +54,7 @@ param(
     
     # v2.0.0 New Features
     [switch]$Sandbox = $false,
+    [switch]$Interactive = $false,
     
     # Granular Tweak Control - Individual Skip Flags
     [switch]$SkipFileExplorer = $false,
@@ -391,6 +392,41 @@ function Invoke-TweakRollback {
     Write-Host "  ✅ Rolled back $rollbackCount registry changes" -ForegroundColor Green
 }
 
+
+function Show-InteractiveMenu {
+    Write-Host "`n╔═══════════════════════════════════════════════╗" -ForegroundColor Cyan
+    Write-Host "║          🎮 INTERACTIVE TWEAK SELECTOR        ║" -ForegroundColor Cyan
+    Write-Host "╚═══════════════════════════════════════════════╝" -ForegroundColor Cyan
+    Write-Host " Select which tweak categories to APPLY (default is ALL):" -ForegroundColor White
+
+    $categories = @(
+        @{ Key = "1"; Name = "FileExplorer"; Desc = "File Explorer Tweaks (Hidden files, extensions, etc.)" },
+        @{ Key = "2"; Name = "Taskbar"; Desc = "Taskbar Tweaks (Remove widgets, chat, etc.)" },
+        @{ Key = "3"; Name = "Privacy"; Desc = "Privacy Tweaks (Disable Cortana, Bing Search)" },
+        @{ Key = "4"; Name = "Appearance"; Desc = "Appearance Tweaks (Dark Mode)" },
+        @{ Key = "5"; Name = "PowerManagement"; Desc = "Power Management (Desktop optimizations)" },
+        @{ Key = "6"; Name = "SystemEnhancements"; Desc = "System Enhancements (Seconds in clock, verbose status)" },
+        @{ Key = "7"; Name = "Telemetry"; Desc = "Telemetry Control (Disable data collection)" }
+    )
+
+    $selected = @()
+    foreach ($cat in $categories) {
+        Write-Host " [$($cat.Key)] " -NoNewline -ForegroundColor Cyan
+        Write-Host "$($cat.Desc)? [Y/N, Default: Y]: " -NoNewline -ForegroundColor White
+        $choice = Read-Host
+        if ($choice -eq "" -or $choice.ToUpper() -eq "Y" -or $choice.ToUpper() -eq "YES") {
+            $selected += $cat.Name
+        }
+    }
+
+    if ($selected.Count -eq 0) {
+        Write-Host "  ⚠️ No categories selected. Skipping all tweaks." -ForegroundColor Yellow
+        $script:SkipWindowsTweaks = $true
+    } else {
+        Write-Host "  ✅ Selected: $($selected -join ", ")" -ForegroundColor Green
+        $script:OnlyApply = $selected
+    }
+}
 function Test-TweakShouldApply {
     param(
         [string]$TweakCategory
@@ -426,10 +462,10 @@ function Test-TweakShouldApply {
 # ====================================================
 Write-Host @"
 ╔═══════════════════════════════════════════════╗
-║   🚀 Windows 11 Fresh Install Toolkit v2.2.0  ║
-║     New App & System Enhancement Release     ║
+║   🚀 Windows 11 Fresh Install Toolkit v3.0.0  ║
+║     Interactive Mode & Pro Maintenance Release     ║
 ║        Profile: $Profile                      ║
-║        Build: August 19, 2025                 ║
+║        Build: October 2025                 ║
 ╚═══════════════════════════════════════════════╝
 "@ -ForegroundColor Cyan
 
@@ -461,7 +497,9 @@ if ($ListProfiles) {
     Write-Host "  .\Install-Windows11-Toolkit.ps1 -SkipPowerManagement -SkipSystemEnhancements" -ForegroundColor Gray
     Write-Host "  .\Install-Windows11-Toolkit.ps1 -OnlyApply FileExplorer,Privacy,Appearance" -ForegroundColor Gray
     
-    Write-Host "`n  # v2.3.0 Telemetry Control" -ForegroundColor Gray
+    Write-Host "`n  # v3.0.0 Interactive Mode" -ForegroundColor Gray
+    Write-Host "  .\Install-Windows11-Toolkit.ps1 -Interactive" -ForegroundColor Gray
+    Write-Host "`n  # v3.0.0 Telemetry Control" -ForegroundColor Gray
     Write-Host "  .\Install-Windows11-Toolkit.ps1 -SkipTelemetry" -ForegroundColor Gray
     Write-Host "  .\Install-Windows11-Toolkit.ps1 -OnlyApply Telemetry,Privacy" -ForegroundColor Gray
     
@@ -544,6 +582,11 @@ try {
     if ($script:Config.apps.manual) {
         Write-Host "  Manual utilities: $($script:Config.apps.manual.Count)" -ForegroundColor Gray
     }
+
+# v3.0.0 Interactive Mode
+if ($Interactive) {
+    Show-InteractiveMenu
+}
 } catch {
     Write-Host "❌ Failed to load configuration: $_" -ForegroundColor Red
     Write-Host "`nFalling back to built-in default configuration..." -ForegroundColor Yellow
@@ -574,7 +617,7 @@ try {
 # ====================================================
 if (-not $DryRun -and $script:Config.systemSettings.createRestorePoint) {
     Write-Host "`n[Pre-Setup] Creating System Restore Point..." -ForegroundColor Cyan
-    $restoreSuccess = New-RestorePointSafely -Description "Before Win11 Toolkit v2.2.0 - $Profile profile"
+    $restoreSuccess = New-RestorePointSafely -Description "Before Win11 Toolkit v3.0.0 - $Profile profile"
     if ($restoreSuccess) {
         Write-Host "  ✅ System Restore Point created" -ForegroundColor Green
     } else {
@@ -590,7 +633,7 @@ if ($script:Config.windowsTweaks) {
     Write-Log -Level "INFO" -Message "Starting Windows tweaks configuration with granular control" -Component "Tweaks"
     
     # Display what will be applied/skipped
-    $tweakCategories = @("FileExplorer", "Taskbar", "Privacy", "Appearance", "PowerManagement", "SystemEnhancements")
+    $tweakCategories = @("FileExplorer", "Taskbar", "Privacy", "Appearance", "PowerManagement", "SystemEnhancements", "Telemetry")
     $appliedCategories = @()
     $skippedCategories = @()
     
@@ -706,7 +749,7 @@ if ($script:Config.windowsTweaks) {
             $isDesktop = $true
             if ($powerSettings.desktopOnly) {
                 try {
-                    $chassis = (Get-WmiObject -Class Win32_SystemEnclosure).ChassisTypes
+                    $chassis = (Get-CimInstance -Class Win32_SystemEnclosure).ChassisTypes
                     # Chassis types: 8,9,10,14 = Laptop/Portable, 3,4,5,6,7,15,16 = Desktop/Tower
                     $laptopTypes = @(8, 9, 10, 14, 30, 31)
                     $isDesktop = -not ($chassis | Where-Object { $_ -in $laptopTypes })
@@ -818,7 +861,7 @@ if ($script:Config.windowsTweaks) {
             Write-Host "  ⏭️ Skipping System Enhancements tweaks (granular control)" -ForegroundColor Yellow
         }
         
-        # Telemetry Control (v2.3.0 New Feature)
+        # Telemetry Control (v3.0.0 New Feature)
         if ($script:Config.windowsTweaks.telemetry -and $script:Config.windowsTweaks.telemetry.enabled -and (Test-TweakShouldApply -TweakCategory "Telemetry")) {
             Write-Host "  Configuring Telemetry Control..." -ForegroundColor Yellow
             $telSettings = $script:Config.windowsTweaks.telemetry.settings
@@ -1049,7 +1092,7 @@ if ($script:Config.windowsTweaks) {
     
     # Show skipped categories
     $skippedCategories = @()
-    $tweakCategories = @("FileExplorer", "Taskbar", "Privacy", "Appearance", "PowerManagement", "SystemEnhancements")
+    $tweakCategories = @("FileExplorer", "Taskbar", "Privacy", "Appearance", "PowerManagement", "SystemEnhancements", "Telemetry")
     foreach ($category in $tweakCategories) {
         if (-not (Test-TweakShouldApply -TweakCategory $category)) {
             $skippedCategories += $category
@@ -1103,6 +1146,9 @@ Write-Host "══════════════════════�
     - developer: Development tools (Git, Node.js, Python, Docker, etc.)
     - custom: Use your own JSON configuration file
 
+.PARAMETER Interactive
+    Enable menu-driven interactive mode for selecting tweak categories
+
 .PARAMETER CustomConfigUrl
     URL to custom JSON configuration file (required when using -Profile custom)
 
@@ -1122,6 +1168,9 @@ Write-Host "══════════════════════�
     Display available profiles and exit
 
 .EXAMPLES
+    # Run in interactive mode
+    .\Install-Windows11-Toolkit.ps1 -Interactive
+
     # Default installation (recommended)
     .\Install-Windows11-Toolkit.ps1
 
